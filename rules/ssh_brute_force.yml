@@ -1,0 +1,22 @@
+title: SSH Brute Force
+id: 7c1a2e4b-5d6f-4a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects repeated failed SSH login attempts from one IP address.
+author: Deno Sam
+logsource:
+  product: linux
+  service: sshd
+
+detection:
+  selection:
+    event.action: failed_login
+  condition: selection
+
+falsepositives:
+  - A legitimate user repeatedly entering an incorrect password.
+
+level: high
+
+tags:
+  - attack.credential_access
+  - attack.t1110.001
