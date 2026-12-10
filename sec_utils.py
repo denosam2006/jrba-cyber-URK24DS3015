@@ -51,7 +51,7 @@ def shannon_entropy(s):
         -sum(c / n * math.log2(c / n) for c in counts.values()),
         2
     ) + 0.0
-    
+
 
 def levenshtein(a, b):
     """Edit distance: the fewest single-character inserts, deletes or substitutions
@@ -72,10 +72,8 @@ def sha256_hex(data):
 
 
 def roundup(x):
-    """CVSS v3.1 Roundup: the smallest number with 1 decimal that is >= x.
-    4.02 -> 4.1, 4.0 -> 4.0, 7.51 -> 7.6. Uses whole-number maths, so a floating-point
-    result such as 4.000000001 gives 4.0."""
-    return round(x, 1)
+    """CVSS v3.1 Roundup: smallest number with 1 decimal that is >= x."""
+    return math.ceil(x * 10 - 1e-8) / 10
 
 
 def cvss_severity(score):

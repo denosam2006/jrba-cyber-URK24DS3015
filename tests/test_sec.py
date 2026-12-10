@@ -38,8 +38,15 @@ def test_private_ip_ranges():
     assert sec_utils.is_private_ip("100.64.0.1") is False
     assert sec_utils.is_private_ip("203.0.113.45") is False
 
-    
+
 def test_shannon_entropy_uses_bits():
     assert sec_utils.shannon_entropy("aaaa") == 0.0
     assert sec_utils.shannon_entropy("ab") == 1.0
     assert sec_utils.shannon_entropy("abcd") == 2.0
+
+
+def test_cvss_roundup():
+    assert sec_utils.roundup(4.02) == 4.1
+    assert sec_utils.roundup(4.0) == 4.0
+    assert sec_utils.roundup(7.51) == 7.6
+    assert sec_utils.roundup(4.000000001) == 4.0
