@@ -24,9 +24,8 @@ def is_private_ip(ip):
 
 
 def defang(text):
-    """Make a URL, domain or IP safe to paste in a report: 'http' -> 'hxxp' and every '.' -> '[.]'.
-    'http://a.b.example/x' -> 'hxxp://a[.]b[.]example/x'."""
-    return text.replace("http", "hxxp").replace(".", "[.]", 1)
+    """Make a URL, domain or IP safe to paste in a report."""
+    return text.replace("http", "hxxp").replace(".", "[.]")
 
 
 def url_domain(url):
