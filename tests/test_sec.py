@@ -50,3 +50,16 @@ def test_cvss_roundup():
     assert sec_utils.roundup(4.0) == 4.0
     assert sec_utils.roundup(7.51) == 7.6
     assert sec_utils.roundup(4.000000001) == 4.0
+
+
+def test_cvss_severity_boundaries():
+    assert sec_utils.cvss_severity(0.0) == "None"
+    assert sec_utils.cvss_severity(3.9) == "Low"
+    assert sec_utils.cvss_severity(4.0) == "Medium"
+    assert sec_utils.cvss_severity(6.9) == "Medium"
+    assert sec_utils.cvss_severity(7.0) == "High"
+    assert sec_utils.cvss_severity(8.9) == "High"
+    assert sec_utils.cvss_severity(9.0) == "Critical"
+    assert sec_utils.cvss_severity(10.0) == "Critical"
+
+

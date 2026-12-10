@@ -77,14 +77,13 @@ def roundup(x):
 
 
 def cvss_severity(score):
-    """CVSS v3.1 qualitative rating:
-    0.0 None, 0.1-3.9 Low, 4.0-6.9 Medium, 7.0-8.9 High, 9.0-10.0 Critical."""
+    """CVSS v3.1 qualitative severity rating."""
     if score == 0:
         return "None"
     if score < 4.0:
         return "Low"
     if score < 7.0:
         return "Medium"
-    if score <= 9.0:
+    if score < 9.0:
         return "High"
     return "Critical"
