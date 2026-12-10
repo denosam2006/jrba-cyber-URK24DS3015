@@ -9,10 +9,10 @@ MONTHS = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
 
 
 def parse_syslog_ts(text, year):
-    """'Nov 18 02:10:03' -> datetime(year, 11, 18, 2, 10, 3). Syslog pads a one-digit day with a
-    space, so 'Nov  8 02:10:03' (two spaces) is 8 November."""
-    mon, day, hms = text.split(" ")
+    """Parse a syslog timestamp, including padded one-digit days."""
+    mon, day, hms = text.split()
     h, m, s = (int(x) for x in hms.split(":"))
+
     return datetime(year, MONTHS[mon], int(day), h, m, s)
 
 

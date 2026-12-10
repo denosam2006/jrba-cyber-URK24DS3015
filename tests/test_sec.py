@@ -63,3 +63,9 @@ def test_cvss_severity_boundaries():
     assert sec_utils.cvss_severity(10.0) == "Critical"
 
 
+def test_parse_syslog_padded_day():
+    from datetime import datetime
+
+    result = sec_utils.parse_syslog_ts("Nov  8 02:10:03", 2026)
+
+    assert result == datetime(2026, 11, 8, 2, 10, 3)
