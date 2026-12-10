@@ -37,3 +37,9 @@ def test_private_ip_ranges():
     assert sec_utils.is_private_ip("192.168.1.10") is True
     assert sec_utils.is_private_ip("100.64.0.1") is False
     assert sec_utils.is_private_ip("203.0.113.45") is False
+
+    
+def test_shannon_entropy_uses_bits():
+    assert sec_utils.shannon_entropy("aaaa") == 0.0
+    assert sec_utils.shannon_entropy("ab") == 1.0
+    assert sec_utils.shannon_entropy("abcd") == 2.0
