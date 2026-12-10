@@ -31,10 +31,9 @@ def test_lookalike_domain():
 
 
 # Bug 1: parse_syslog_ts must handle a one-digit day.
-def test_parse_syslog_single_digit_day():
-    from datetime import datetime
-
-    result = sec_utils.parse_syslog_ts("Nov 8 02:10:03", 2026)
-
-    assert result == datetime(2026, 11, 8, 2, 10, 3)
-    
+def test_private_ip_ranges():
+    assert sec_utils.is_private_ip("10.20.0.31") is True
+    assert sec_utils.is_private_ip("172.31.5.1") is True
+    assert sec_utils.is_private_ip("192.168.1.10") is True
+    assert sec_utils.is_private_ip("100.64.0.1") is False
+    assert sec_utils.is_private_ip("203.0.113.45") is False

@@ -1,4 +1,4 @@
-"""Small security helpers for Sembaruthi Pharmacy's analysis scripts. Every docstring is correct."""
+import ipaddress
 import hashlib
 import math
 from datetime import datetime
@@ -17,11 +17,16 @@ def parse_syslog_ts(text, year):
 
 
 def is_private_ip(ip):
-    """True only for the RFC 1918 private ranges 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.
-    '10.20.0.31' -> True, '172.31.5.1' -> True, '100.64.0.1' -> False, '203.0.113.45' -> False."""
-    a, b, _, _ = (int(x) for x in ip.split("."))
-    return ip.startswith("10") or (a == 172 and 16 <= b <= 31) or (a == 192 and b == 168)
+    """True only for RFC 1918 private IPv4 ranges."""
+    address = ipaddress.ip_address(ip)
 
+    private_ranges = [
+        ipaddress.ip_network("10.0.0.0/8"),
+        ipaddress.ip_network("172.16.0.0/12"),
+        ipaddress.ip_network("192.168.0.0/16"),
+    ]
+
+    return any(address in network for network in private_ranges)
 
 def defang(text):
     """Make a URL, domain or IP safe to paste in a report."""
