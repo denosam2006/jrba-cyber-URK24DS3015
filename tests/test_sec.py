@@ -69,3 +69,69 @@ def test_parse_syslog_padded_day():
     result = sec_utils.parse_syslog_ts("Nov  8 02:10:03", 2026)
 
     assert result == datetime(2026, 11, 8, 2, 10, 3)
+
+
+# Additional tests for Task 4
+
+def test_invalid_cvss_vector():
+    with pytest.raises(ValueError):
+        vulnreview.parse_vector("INVALID-VECTOR")
+
+
+def test_max_in_window():
+    from datetime import datetime
+
+    times = [
+        datetime(2026, 11, 18, 10, 0, 0),
+        datetime(2026, 11, 18, 10, 2, 0),
+        datetime(2026, 11, 18, 10, 4, 0),
+        datetime(2026, 11, 18, 10, 10, 0),
+    ]
+
+    assert detections.max_in_window(times, 5) == 3
+
+
+def test_phishing_verdict():
+    assert phishing.verdict(0) == "clean"
+    assert phishing.verdict(4) == "suspicious"
+    assert phishing.verdict(6) == "phishing"
+
+
+def test_parse_sshd_config():
+    text = """
+    PermitRootLogin yes
+    PasswordAuthentication no
+    """
+
+    result = vulnreview.parse_sshd_config(text)
+
+    assert result["permitrootlogin"] == "yes"
+    assert result["passwordauthentication"] == "no"
+
+
+def test_write_alerts_creates_csv(tmp_path):
+    # AI-assisted (ChatGPT), checked by me.
+    from datetime import datetime
+
+    alert = {
+        "first": datetime(2026, 11, 18, 10, 0, 0),
+        "last": datetime(2026, 11, 18, 10, 5, 0),
+        "rule": "SSH_BRUTE_FORCE",
+        "technique": "T1110.001",
+        "severity": "high",
+        "ip": "203.0.113.45",
+        "user": None,
+        "count": 10,
+    }
+
+    output = tmp_path / "alerts.csv"
+
+    result = detections.write_alerts([alert], str(output))
+
+    assert output.exists()
+    assert "SSH_BRUTE_FORCE" in output.read_text()
+    assert result == str(output)
+
+def test_attack_path_detection():
+    assert detections.is_attack_path("/.env") is True
+    assert detections.is_attack_path("/normal-page") is False
